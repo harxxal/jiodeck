@@ -1,70 +1,74 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090e18">
-<title>JioDeck — TV Home</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JioDeck</title>
 <style>
-/* Generated using AppDeploy UI skill */
-:root{font-family:"Trebuchet MS","Segoe UI",sans-serif;color:#f4f4f7;background:#090d16;font-synthesis:none;text-rendering:optimizeLegibility;--accent:#a8f0df}
-*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden}
-body{min-height:100vh;background:radial-gradient(ellipse at 78% 15%,rgba(28,119,112,.28),transparent 36%),radial-gradient(ellipse at 10% 88%,rgba(44,66,117,.32),transparent 38%),linear-gradient(135deg,#090e18,#101c2b 55%,#0c1822);transition:background .3s}
-body[data-wall="ember"]{background:radial-gradient(ellipse at 78% 15%,rgba(177,82,48,.32),transparent 36%),linear-gradient(135deg,#160e13,#29191c 58%,#12101a)}
-body[data-wall="midnight"]{background:radial-gradient(ellipse at 70% 10%,rgba(74,87,150,.3),transparent 38%),linear-gradient(135deg,#080b16,#11162b 58%,#0b1420)}
-button,a{font:inherit}.shell{width:min(1440px,100%);min-height:100vh;margin:auto;padding:34px 5.3vw 24px;display:flex;flex-direction:column}
-.topbar,.top-meta,.brand,.section-head,.footer,.settings-top{display:flex;align-items:center;justify-content:space-between}
-.brand{gap:12px;font-size:15px;font-weight:800;letter-spacing:.19em}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(168,240,223,.7);border-radius:11px;color:#091b20;background:var(--accent);font-size:19px;letter-spacing:0}.brand-light{font-weight:400;color:#aeb9c8}
-.top-meta{gap:12px;color:#aeb9c8;font-size:11px;letter-spacing:.14em}.status-dot,.footer i{width:7px;height:7px;border-radius:50%;background:#8de5c9;box-shadow:0 0 12px #8de5c9}.clock{margin-left:20px;color:#fff;font-size:23px;font-weight:600;font-variant-numeric:tabular-nums}
-.welcome{display:flex;align-items:center;justify-content:space-between;padding:clamp(42px,8vh,92px) 0 46px}.eyebrow{margin:0 0 12px;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.23em}
-h1{margin:0;font-size:clamp(38px,5.5vw,68px);font-weight:500;letter-spacing:-.055em;line-height:1.05}.subline{margin:14px 0 0;color:#aab4c4;font-size:clamp(14px,1.6vw,18px)}
-.hero-note{position:relative;width:190px;height:112px;display:grid;place-items:center}.hero-orbit{position:absolute;width:104px;height:104px;border:1px solid rgba(168,240,223,.32);border-radius:50%;box-shadow:0 0 0 15px rgba(168,240,223,.035),0 0 0 31px rgba(168,240,223,.025)}.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border-radius:50%;background:var(--accent)}.hero-orbit:before{width:7px;height:7px;top:8px;right:13px;box-shadow:0 0 15px var(--accent)}.hero-orbit:after{width:4px;height:4px;bottom:13px;left:10px}.hero-label{position:relative;color:#c5d2d8;font-size:8px;letter-spacing:.2em}
-.section-head{margin-bottom:18px;align-items:end}.section-head h2,.settings-top h2{margin:0;font-size:clamp(18px,2vw,23px);font-weight:500;letter-spacing:-.025em}.hint{color:#9aa7b7;font-size:9px;letter-spacing:.16em}.hint b{display:inline-grid;place-items:center;margin-left:8px;width:23px;height:23px;border:1px solid #617080;border-radius:6px;color:#fff;font-size:13px}
-.app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.app-card{position:relative;min-height:144px;padding:21px 22px;text-align:left;text-decoration:none;color:#f5f7fa;background:linear-gradient(145deg,rgba(30,43,59,.9),rgba(15,24,37,.82));border:1px solid rgba(179,203,217,.12);border-radius:17px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;cursor:pointer;outline:none;transition:transform .18s,border-color .18s,background .18s;overflow:hidden}
-.app-card:hover,.app-card:focus-visible,.app-card:focus{transform:translateY(-4px) scale(1.015);border-color:rgba(168,240,223,.82);background:linear-gradient(145deg,rgba(38,65,76,.96),rgba(17,30,43,.94));box-shadow:0 12px 34px #0004,0 0 0 2px #a8f0df20}
-.app-card.featured{background:linear-gradient(135deg,rgba(25,72,73,.92),rgba(18,35,49,.9))}.app-icon{height:34px;min-width:34px;display:grid;place-items:center;margin-bottom:5px;border-radius:10px;background:#ffffff17;font-size:17px;font-weight:800}
-.youtube{color:#ff7777}.jiotv{color:#ffad6d}.prime{color:#9fd6ff;font-size:12px}.netflix{color:#ff626b;font-size:22px}.browser{color:#a8f0df;font-size:25px}.settings-icon{color:#d1d9e4}
-.app-name{font-size:16px;font-weight:650}.app-desc{color:#9eacbd;font-size:11px}.card-arrow{position:absolute;right:19px;top:19px;color:#9eacbd;font-size:16px}
-.footer{margin-top:auto;padding-top:35px;color:#8391a2;font-size:9px;letter-spacing:.18em}.footer span:first-child{display:flex;align-items:center;gap:9px}.footer i{display:inline-block;width:6px;height:6px}.footer b{padding:0 7px;color:var(--accent)}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);padding:11px 17px;border:1px solid #a8f0df4d;border-radius:10px;background:#14242b;color:#e9fff8;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translate(-50%,0)}
-.settings-panel{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:#03070dbb;backdrop-filter:blur(9px);z-index:5}.settings-panel.open{display:grid}.settings-box{width:min(520px,100%);padding:28px;border:1px solid #a8f0df33;border-radius:20px;background:#111c2b;box-shadow:0 24px 80px #0008}
-.close-button{width:38px;height:38px;border:1px solid #536174;border-radius:50%;background:transparent;color:#fff;font-size:16px;cursor:pointer}.wallpapers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.wallpaper-choice{min-height:105px;padding:10px;border:1px solid #425063;border-radius:12px;background:#182638;color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;cursor:pointer;font-size:12px}.wallpaper-choice span{width:100%;height:56px;border-radius:7px}.wallpaper-choice:focus,.wallpaper-choice:hover{outline:2px solid var(--accent);outline-offset:2px}
-.wallpaper-choice.aurora span{background:radial-gradient(circle at 70% 30%,#4b9d91,#112238 65%)}.wallpaper-choice.ember span{background:radial-gradient(circle at 70% 30%,#bd6847,#29191c 65%)}.wallpaper-choice.midnight span{background:radial-gradient(circle at 70% 30%,#5966a2,#10162b 65%)}.settings-foot{margin:18px 0 0;color:#9eacbd;font-size:11px}
-@media(max-width:760px){.shell{padding:24px 22px}.welcome{padding:56px 0 36px}.hero-note{display:none}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app-card{min-height:132px;padding:17px}.top-meta{font-size:0}.clock{font-size:19px}.hint{display:none}}
-@media(max-width:420px){.app-grid{gap:9px}.app-card{min-height:120px;padding:14px}.app-name{font-size:14px}.app-desc{font-size:10px}.footer{font-size:7px;letter-spacing:.1em}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:#080b15;color:white;font-family:Arial,sans-serif}
+header{padding:28px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+.logo span{color:#71aaff}
+nav{display:flex;gap:25px}
+nav a{color:#ddd;text-decoration:none}
+.hero{margin:10px 4%;padding:55px 6%;min-height:330px;border-radius:28px;background:linear-gradient(110deg,#13264b,#385e91,#76517e);display:flex;align-items:center;overflow:hidden}
+.hero h1{font-size:60px;margin:12px 0}
+.hero p{font-size:18px;color:#dce6f7}
+button{padding:14px 24px;border:0;border-radius:25px;margin:15px 8px 0 0;font-weight:bold;cursor:pointer}
+section{margin:35px 5%}
+h2{font-size:23px}
+.rail{display:flex;gap:17px;overflow-x:auto;padding:15px 5px 22px}
+.tile{flex:0 0 160px;height:125px;border-radius:20px;background:linear-gradient(145deg,#344767,#141c30);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:white;text-decoration:none;font-weight:bold;transition:.2s}
+.tile:focus{outline:3px solid white;transform:scale(1.06)}
+.emoji{font-size:36px}
+.game{height:155px;flex-basis:210px;align-items:flex-start;justify-content:flex-end;padding:20px;background:linear-gradient(145deg,#315e89,#151b2d)}
+footer{text-align:center;color:#7f8ba2;padding:35px}
+@media(max-width:600px){nav{gap:10px;font-size:12px}.hero h1{font-size:40px}.tile{flex-basis:130px}}
 </style>
 </head>
-<body data-wall="aurora">
-<main class="shell">
-<header class="topbar"><div class="brand"><span class="brand-mark">J</span><span>JIO<span class="brand-light">DECK</span></span></div><div class="top-meta"><span class="status-dot"></span><span id="day">YOUR TV, YOUR SPACE</span><span class="clock" id="clock">--:--</span></div></header>
-<section class="welcome"><div><p class="eyebrow" id="date">YOUR HOME SCREEN</p><h1>Good evening.</h1><p class="subline">Everything you watch, one click away.</p></div><div class="hero-note"><span class="hero-orbit"></span><span class="hero-label">MADE FOR THE BIG SCREEN</span></div></section>
-<section class="section-head"><div><p class="eyebrow">YOUR APPS</p><h2>Pick up where you left off</h2></div><span class="hint">USE ARROWS <b>↵</b> TO OPEN</span></section>
-<section class="app-grid" aria-label="App shortcuts">
-<a class="app-card featured" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="app-icon youtube">▶</span><span class="app-name">YouTube</span><span class="app-desc">Videos for every mood</span><span class="card-arrow">↗</span></a>
-<a class="app-card" href="https://www.jiotv.com/" target="_blank" rel="noopener"><span class="app-icon jiotv">J</span><span class="app-name">JioTV</span><span class="app-desc">Live TV & shows</span><span class="card-arrow">↗</span></a>
-<a class="app-card" href="https://www.primevideo.com/" target="_blank" rel="noopener"><span class="app-icon prime">prime</span><span class="app-name">Prime Video</span><span class="app-desc">Movies & series</span><span class="card-arrow">↗</span></a>
-<a class="app-card" href="https://www.netflix.com/" target="_blank" rel="noopener"><span class="app-icon netflix">N</span><span class="app-name">Netflix</span><span class="app-desc">Stories worth watching</span><span class="card-arrow">↗</span></a>
-<a class="app-card" href="https://www.google.com/" target="_blank" rel="noopener"><span class="app-icon browser">⌕</span><span class="app-name">Web</span><span class="app-desc">Explore the internet</span><span class="card-arrow">↗</span></a>
-<button class="app-card settings-card" id="settingsButton" type="button"><span class="app-icon settings-icon">⚙</span><span class="app-name">Personalise</span><span class="app-desc">Change your backdrop</span><span class="card-arrow">→</span></button>
+<body>
+<header>
+<div class="logo">JIO<span>DECK</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#apps">Apps</a>
+<a href="#games">Games</a>
+</nav>
+</header>
+
+<main id="home">
+<div class="hero">
+<div>
+<p>YOUR PERSONAL ENTERTAINMENT HUB</p>
+<h1>Welcome home.</h1>
+<p>Everything you love. One screen.</p>
+<button onclick="location.href='https://www.store.jiogames.com/'">Explore Gaming</button>
+<button onclick="document.querySelector('#apps').scrollIntoView()">Explore Apps</button>
+</div>
+</div>
+
+<section id="apps">
+<h2>Your Apps</h2>
+<div class="rail">
+<a class="tile" href="https://youtube.com"><span class="emoji">▶️</span>YouTube</a>
+<a class="tile" href="https://netflix.com"><span class="emoji">🎬</span>Netflix</a>
+<a class="tile" href="https://primevideo.com"><span class="emoji">📺</span>Prime Video</a>
+<a class="tile" href="https://open.spotify.com"><span class="emoji">🎵</span>Spotify</a>
+<a class="tile" href="https://google.com"><span class="emoji">🌐</span>Browser</a>
+</div>
 </section>
-<footer class="footer"><span><i></i> READY WHEN YOU ARE</span><span>JIODECK <b>•</b> BUILT FOR YOUR TV</span></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<section class="settings-panel" id="settingsPanel" aria-hidden="true"><div class="settings-box"><div class="settings-top"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Choose a backdrop</h2></div><button class="close-button" id="closeSettings" aria-label="Close settings">✕</button></div><div class="wallpapers"><button class="wallpaper-choice aurora" data-wall="aurora"><span></span>Aurora</button><button class="wallpaper-choice ember" data-wall="ember"><span></span>Ember</button><button class="wallpaper-choice midnight" data-wall="midnight"><span></span>Midnight</button></div><p class="settings-foot">Your choice is saved on this browser.</p></div></section>
+
+<section id="games">
+<h2>Gaming Zone</h2>
+<div class="rail">
+<a class="tile game" href="https://www.store.jiogames.com/"><span class="emoji">☁️</span>Cloud Gaming</a>
+<a class="tile game" href="https://roblox.com"><span class="emoji">🧱</span>Roblox</a>
+<a class="tile game" href="https://minecraft.net"><span class="emoji">⛏️</span>Minecraft</a>
+<a class="tile game" href="https://crazygames.com"><span class="emoji">🎮</span>Web Games</a>
+</div>
+</section>
 </main>
-<script>
-const clock=document.getElementById('clock'),date=document.getElementById('date'),settings=document.getElementById('settingsPanel'),settingsButton=document.getElementById('settingsButton'),closeSettings=document.getElementById('closeSettings'),toast=document.getElementById('toast');let toastTimer;
-function updateClock(){const now=new Date();clock.textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});date.textContent=now.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'}).toUpperCase()}updateClock();setInterval(updateClock,30000);
-function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
-function openSettings(){settings.classList.add('open');settings.setAttribute('aria-hidden','false');document.querySelector('.wallpaper-choice')?.focus()}
-function closeSettingsPanel(){settings.classList.remove('open');settings.setAttribute('aria-hidden','true');settingsButton.focus()}
-settingsButton.addEventListener('click',openSettings);closeSettings.addEventListener('click',closeSettingsPanel);settings.addEventListener('click',e=>{if(e.target===settings)closeSettingsPanel()});
-try{document.body.dataset.wall=localStorage.getItem('jiodeck-wallpaper')||'aurora'}catch(e){}
-document.querySelectorAll('[data-wall]').forEach(button=>button.addEventListener('click',()=>{const wall=button.dataset.wall;document.body.dataset.wall=wall;try{localStorage.setItem('jiodeck-wallpaper',wall)}catch(e){}showToast('Backdrop updated');closeSettingsPanel()}));
-function focusables(){return [...document.querySelectorAll('a.app-card,button.app-card,.wallpaper-choice,.close-button')].filter(el=>el.offsetParent!==null)}
-document.addEventListener('keydown',event=>{if(event.key==='Escape'||event.key==='Backspace'){if(settings.classList.contains('open')){event.preventDefault();closeSettingsPanel()}return}if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(event.key))return;const items=focusables(),current=items.indexOf(document.activeElement);if(current<0){event.preventDefault();items[0]?.focus();return}const cols=innerWidth<760?2:3;let next=current;if(event.key==='ArrowRight')next=Math.min(items.length-1,current+1);if(event.key==='ArrowLeft')next=Math.max(0,current-1);if(event.key==='ArrowDown')next=Math.min(items.length-1,current+cols);if(event.key==='ArrowUp')next=Math.max(0,current-cols);event.preventDefault();items[next]?.focus()});
-document.querySelectorAll('a.app-card').forEach(link=>link.addEventListener('click',()=>showToast('Opening '+link.querySelector('.app-name').textContent)));
-document.querySelector('.app-card')?.setAttribute('tabindex','0');settingsButton.setAttribute('tabindex','0');
-</script>
+<footer>JIODECK · YOUR TV · YOUR ENTERTAINMENT</footer>
 </body>
 </html>
